@@ -1,0 +1,14 @@
+@Server_HostAddress = http://localhost:5238
+
+GET {{Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Events - all
+GET {{Server_HostAddress}}/api/events
+Accept: application/json
+
+### Events - filtered example
+GET {{Server_HostAddress}}/api/events?from=2025-01-01&to=2025-12-31&format=modern,legacy&category=RCQ&finished=false&search=championship
+Accept: application/json

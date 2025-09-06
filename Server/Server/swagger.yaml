@@ -1,0 +1,139 @@
+openapi: 3.0.1
+info:
+  title: Server API
+  version: v1
+paths:
+  /api/Events:
+    get:
+      tags:
+        - Events
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: format
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: finished
+          in: query
+          schema:
+            type: boolean
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+components:
+  schemas:
+    Event:
+      type: object
+      properties:
+        api_url:
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+        date:
+          type: string
+          nullable: true
+        start_time:
+          type: string
+          nullable: true
+        end_time:
+          type: string
+          nullable: true
+        format:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+        url:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        organizer:
+          type: string
+          nullable: true
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayerResult'
+          nullable: true
+        eventDate:
+          type: string
+          format: date-time
+          readOnly: true
+        startTimeSpan:
+          type: string
+          format: date-span
+          readOnly: true
+        endTimeSpan:
+          type: string
+          format: date-span
+          readOnly: true
+      additionalProperties: false
+    PlayerResult:
+      type: object
+      properties:
+        player:
+          type: string
+          nullable: true
+        single_elimination_result:
+          type: integer
+          format: int32
+          nullable: true
+        ranking:
+          type: integer
+          format: int32
+        win_count:
+          type: integer
+          format: int32
+        loss_count:
+          type: integer
+          format: int32
+        draw_count:
+          type: integer
+          format: int32
+        totalGames:
+          type: integer
+          format: int32
+          readOnly: true
+        winRate:
+          type: number
+          format: double
+          readOnly: true
+      additionalProperties: false

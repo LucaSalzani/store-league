@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.8" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\.dockerignore">
+      <Link>.dockerignore</Link>
+    </Content>
+  </ItemGroup>
+
+  <!-- Generate swagger.yaml automatically after every build using Swashbuckle CLI local tool -->
+  <Target Name="GenerateSwaggerYamlOnBuild" AfterTargets="Build">
+    <Message Text="Generating OpenAPI (swagger.yaml) via Swashbuckle CLI" Importance="High" />
+    <Exec Command="set ASPNETCORE_ENVIRONMENT=Swagger &amp;&amp; dotnet tool restore" WorkingDirectory="$(ProjectDir)" />
+    <Exec Command="set ASPNETCORE_ENVIRONMENT=Swagger &amp;&amp; dotnet tool run swagger tofile --yaml --output &quot;$(ProjectDir)swagger.yaml&quot; &quot;$(TargetDir)$(AssemblyName).dll&quot; v1" WorkingDirectory="$(ProjectDir)" />
+  </Target>
+
+</Project>
